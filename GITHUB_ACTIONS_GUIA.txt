@@ -2,8 +2,9 @@
               COMPILAR NO GITHUB ACTIONS - GUIA COMPLETO
 ════════════════════════════════════════════════════════════════════════════════
 
-Usar GitHub Actions é simples: você faz push do projeto, GitHub compila automaticamente,
-e você baixa o APK. Sem pagar nada!
+Usar GitHub Actions é simples: você faz push do projeto, GitHub compila automaticamente
+com Java 17, Gradle 8.1 e Android SDK, e você baixa o APK como artefato. Não precisa
+instalar Java ou Android SDK no computador. Sem pagar nada!
 
 ════════════════════════════════════════════════════════════════════════════════
  PASSO 1: CRIAR CONTA NO GITHUB (se não tiver)
