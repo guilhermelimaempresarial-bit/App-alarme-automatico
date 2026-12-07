@@ -1,0 +1,53 @@
+════════════════════════════════════════════════════════════════════════════════
+                 ERRO: FALHA AO BAIXAR JDK 17
+════════════════════════════════════════════════════════════════════════════════
+
+Você recebeu o erro:
+  "[ERRO] Falha ao baixar: Not Found"
+
+Isso significa que o link de download expirou ou sua internet está lenta.
+
+════════════════════════════════════════════════════════════════════════════════
+ SOLUÇÃO RÁPIDA
+════════════════════════════════════════════════════════════════════════════════
+
+OPÇÃO 1: Tente o novo script (melhorado)
+─────────────────────────────────────────
+
+Duplo-clique em: setup_java_v2.ps1
+
+(Este script tenta múltiplos links)
+
+
+OPÇÃO 2: Instale manualmente (Mais simples!)
+─────────────────────────────────────────────
+
+Leia: INSTALAR_JAVA_MANUAL.txt
+
+(Instruções passo a passo para fazer na mão)
+
+
+════════════════════════════════════════════════════════════════════════════════
+ RECOMENDAÇÃO
+════════════════════════════════════════════════════════════════════════════════
+
+👉 Recomendo fazer MANUAL (OPÇÃO 2)
+
+Por quê?
+✓ Você controla cada passo
+✓ Mais rápido
+✓ Mais simples
+✓ Sem problemas de internet
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+Leia: INSTALAR_JAVA_MANUAL.txt
+
+Depois volte e faça:
+
+Duplo-clique: build_simples.bat
+
+🚀 Pronto!
+
+════════════════════════════════════════════════════════════════════════════════

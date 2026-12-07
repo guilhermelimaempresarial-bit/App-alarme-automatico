@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Agenda Alarm</string>
+    <string name="app_description">Cria alarmes automaticamente no Google Relógio quando recebe notificações da Google Agenda</string>
+    <string name="config_title">⏰ Configuração</string>
+    <string name="permissions_title">🔐 Ativar Permissões</string>
+    <string name="permission_1">1️⃣ Acesso a Notificações</string>
+    <string name="permission_2">2️⃣ Sobrepor Outros Apps</string>
+    <string name="permission_3">3️⃣ Desativar Economia de Bateria</string>
+    <string name="btn_save">💾 Salvar Configuração</string>
+    <string name="btn_test">🧪 Testar Alarme</string>
+    <string name="label_minutes">Minutos antes da reunião</string>
+</resources>

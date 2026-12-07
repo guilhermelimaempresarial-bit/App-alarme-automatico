@@ -1,0 +1,162 @@
+════════════════════════════════════════════════════════════════════════════════
+              SOLUÇÃO: COMPILAR SEM PRIVILÉGIOS DE ADMIN
+════════════════════════════════════════════════════════════════════════════════
+
+Como é notebook da empresa e você não tem permissão de admin, aqui estão as
+opções que NÃO precisam instalar nada:
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 1: USAR REPLIT (NA WEB - RECOMENDADO!)
+════════════════════════════════════════════════════════════════════════════════
+
+A forma MAIS FÁCIL é compilar online:
+
+1. Vá em: https://replit.com
+
+2. Crie uma conta (pode usar Google)
+
+3. Crie um novo "Repl" com: "Android" ou "Java"
+
+4. Faça upload dos arquivos do seu projeto
+
+5. Execute a compilação lá
+
+6. Baixe o APK gerado
+
+7. Envie para celular
+
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 2: USAR GRADLE DIRETAMENTE (Sem instalar nada)
+════════════════════════════════════════════════════════════════════════════════
+
+O Gradle está instalado em: C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm
+
+PASSO 1: Limpar tudo
+
+PowerShell:
+  cd "C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm"
+  Remove-Item .gradle -Recurse -Force -ErrorAction SilentlyContinue
+  Remove-Item build -Recurse -Force -ErrorAction SilentlyContinue
+
+PASSO 2: Tentar compilar
+
+PowerShell:
+  $env:JAVA_HOME = "C:\Users\guilherme.lima_nimbi\java-tools\jdk-17"
+  .\gradlew.bat wrapper --gradle-version 8.2.0
+
+PASSO 3: Se falhar, tente direto:
+
+  .\gradlew.bat assembleDebug
+
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 3: PEDIR PARA TI DA EMPRESA
+════════════════════════════════════════════════════════════════════════════════
+
+Fale com o TI da empresa:
+
+"Preciso compilar um projeto Android. Poderia instalar:
+  • JDK 17 (já tenho)
+  • Android SDK
+  • Android Studio (opcional)"
+
+Ou até melhor:
+
+"Preciso de um gradle wrapper que funcione. Pode ser feito localmente?"
+
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 4: USAR MÁQUINA PESSOAL
+════════════════════════════════════════════════════════════════════════════════
+
+Se tiver computador pessoal em casa:
+
+1. Copie a pasta do projeto para pen drive
+
+2. Vá para o PC pessoal
+
+3. Instale Android Studio normalmente (tem permissão em PC pessoal)
+
+4. Abra o projeto e compile
+
+5. Pegue o APK
+
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 5: USAR WSL (Windows Subsystem for Linux)
+════════════════════════════════════════════════════════════════════════════════
+
+Se WSL estiver ativado no notebook da empresa:
+
+1. Abra WSL (bash)
+
+2. Instale Android SDK lá
+
+3. Compile via gradle
+
+Mas isso é complexo e pode não ter permissão.
+
+
+════════════════════════════════════════════════════════════════════════════════
+ RECOMENDAÇÃO
+════════════════════════════════════════════════════════════════════════════════
+
+👉 OPÇÃO 1 (REPLIT) - MAIS FÁCIL!
+
+Por quê?
+✓ Não precisa instalar nada
+✓ Funciona no navegador
+✓ Já tem Java e Gradle
+✓ Apenas faça upload do projeto
+✓ Compile lá
+✓ Baixe o APK
+
+Link: https://replit.com
+
+
+════════════════════════════════════════════════════════════════════════════════
+ COMO USAR REPLIT
+════════════════════════════════════════════════════════════════════════════════
+
+1. Vá em: https://replit.com
+
+2. Clique em "Sign Up" (usar conta Google é mais fácil)
+
+3. Clique em "+ Create"
+
+4. Selecione "Blank Repl" ou "Java/Gradle"
+
+5. Dê um nome: "AgendaAlarm"
+
+6. Clique "Create Repl"
+
+7. Clique em "Upload" (ícone de pasta)
+
+8. Selecione todos os arquivos do seu projeto
+
+9. Espere fazer upload
+
+10. Abra o terminal (já abre automaticamente)
+
+11. Execute:
+    gradle clean assembleDebug
+
+12. Aguarde a compilação
+
+13. Clique em "Files" (lado esquerdo)
+
+14. Procure por: app/build/outputs/apk/debug/app-debug.apk
+
+15. Clique e "Download"
+
+16. Pronto! Envie para celular
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+COMECE: https://replit.com
+
+🚀 Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

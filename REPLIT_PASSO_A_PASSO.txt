@@ -1,0 +1,192 @@
+════════════════════════════════════════════════════════════════════════════════
+              COMPILAR NO REPLIT - GUIA COMPLETO
+════════════════════════════════════════════════════════════════════════════════
+
+Aqui está o guia EXATO para compilar seu app no Replit (sem admin!)
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 1: CRIAR CONTA NO REPLIT
+════════════════════════════════════════════════════════════════════════════════
+
+1. Abra no navegador: https://replit.com
+
+2. Clique em "Sign Up" (canto superior direito)
+
+3. Escolha: "Sign up with Google"
+
+4. Use sua conta Google
+
+5. Pronto! Você está logado
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 2: CRIAR UM NOVO REPL
+════════════════════════════════════════════════════════════════════════════════
+
+1. Clique em "+ Create" (lado esquerdo)
+
+2. Clique em "Blank Repl"
+
+3. Escolha a linguagem: "Java"
+
+4. Dê um nome: "AgendaAlarm"
+
+5. Clique "Create Repl"
+
+6. Aguarde alguns segundos para carregar
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 3: PREPARAR OS ARQUIVOS
+════════════════════════════════════════════════════════════════════════════════
+
+NO SEU COMPUTADOR:
+
+1. Vá para a pasta: C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm
+
+2. Selecione TODOS os arquivos (Ctrl+A)
+
+3. Copie (Ctrl+C)
+
+4. Crie uma pasta temporária: C:\AgendaAlarm_Upload
+
+5. Cole os arquivos lá
+
+6. Pronto!
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 4: FAZER UPLOAD NO REPLIT
+════════════════════════════════════════════════════════════════════════════════
+
+NO REPLIT (no navegador):
+
+1. Veja o painel esquerdo (Files)
+
+2. Clique no ícone de PASTA (lado esquerdo, perto de "Files")
+
+3. Clique em "Upload folder" (ou "Upload file")
+
+4. Selecione a pasta: C:\AgendaAlarm_Upload
+
+5. Clique "Upload"
+
+6. Aguarde o upload completar (pode levar alguns minutos)
+
+7. No final, você vai ver todos os arquivos listados no lado esquerdo
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 5: COMPILAR
+════════════════════════════════════════════════════════════════════════════════
+
+NO REPLIT:
+
+1. Clique no ícone de TERMINAL (inferior, ou pressione Ctrl+`)
+
+2. Um terminal vai abrir na parte inferior
+
+3. Execute:
+
+   chmod +x gradlew
+   ./gradlew clean assembleDebug
+
+4. Aguarde a compilação (10-15 minutos)
+
+5. Se tudo funcionar, vai aparecer:
+   "BUILD SUCCESSFUL"
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 6: ENCONTRAR E BAIXAR O APK
+════════════════════════════════════════════════════════════════════════════════
+
+NO REPLIT:
+
+1. No painel Files (esquerdo), navegue até:
+   app > build > outputs > apk > debug
+
+2. Vai aparecer um arquivo: app-debug.apk
+
+3. Clique com botão direito nele
+
+4. Selecione: "Download"
+
+5. O arquivo vai ser baixado para seu computador (pasta Downloads)
+
+6. Pronto! Você tem o APK!
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 7: ENVIAR PARA CELULAR
+════════════════════════════════════════════════════════════════════════════════
+
+Leia: FORMA_MAIS_FACIL.txt
+
+Mas resumindo:
+
+1. Copie o app-debug.apk (que você baixou)
+
+2. Envie via WhatsApp/Drive/Email para seu celular
+
+3. No celular, clique no arquivo
+
+4. Clique em "INSTALAR"
+
+5. Pronto!
+
+
+════════════════════════════════════════════════════════════════════════════════
+ SE DER ERRO NA COMPILAÇÃO
+════════════════════════════════════════════════════════════════════════════════
+
+ERRO: "gradle: command not found"
+  → Execute: chmod +x gradlew
+  → Depois: ./gradlew clean assembleDebug
+
+ERRO: "JAVA_HOME not set"
+  → Execute: export JAVA_HOME=/usr/lib/jvm/default-java
+  → Depois tente novamente
+
+ERRO: "SDK not found"
+  → Pode ser que falta Android SDK
+  → Tente: gradle wrapper --gradle-version 8.2.0
+  → Depois: ./gradlew clean assembleDebug
+
+SE NADA FUNCIONAR:
+  → Peça ajuda nos comentários do Replit
+  → Ou use outra máquina
+
+
+════════════════════════════════════════════════════════════════════════════════
+ RESUMO RÁPIDO
+════════════════════════════════════════════════════════════════════════════════
+
+1. https://replit.com → Sign Up com Google
+
+2. Create → Blank Repl → Java
+
+3. Upload a pasta do projeto
+
+4. Terminal: chmod +x gradlew
+
+5. Terminal: ./gradlew clean assembleDebug
+
+6. Aguarde ~15 minutos
+
+7. Download: app/build/outputs/apk/debug/app-debug.apk
+
+8. Envie para celular (WhatsApp/Drive/Email)
+
+9. Instale no celular
+
+PRONTO! 🎉
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+COMECE: https://replit.com
+
+🚀 Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

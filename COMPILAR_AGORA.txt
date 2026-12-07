@@ -1,0 +1,142 @@
+════════════════════════════════════════════════════════════════════════════════
+                      COMPILAR O APP (FORMA MAIS FÁCIL)
+════════════════════════════════════════════════════════════════════════════════
+
+🎉 BOM! Você não precisa instalar NADA!
+
+O Gradle fará tudo automaticamente (JDK, SDK, dependências).
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 1: Script Automático (RECOMENDADO)
+════════════════════════════════════════════════════════════════════════════════
+
+1. Duplo-clique em: build_local.bat
+
+   Ou abra prompt de comando na pasta do projeto e execute:
+   
+   build_local.bat
+
+2. Aguarde a compilação (10-15 minutos na primeira vez)
+
+3. Se tudo der certo, você verá:
+   "BUILD CONCLUÍDO COM SUCESSO!"
+
+4. O APK estará em:
+   app\build\outputs\apk\debug\app-debug.apk
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 2: Linha de Comando Manual
+════════════════════════════════════════════════════════════════════════════════
+
+1. Abra PowerShell na pasta do projeto
+
+2. Execute:
+   
+   .\gradlew.bat clean assembleDebug
+
+3. Aguarde a compilação
+
+4. Se bem-sucedido, procure o APK em:
+   app\build\outputs\apk\debug\app-debug.apk
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 3: Usar Android Studio (Se tiver instalado)
+════════════════════════════════════════════════════════════════════════════════
+
+1. Abra Android Studio
+
+2. Selecione "Open an existing project"
+
+3. Escolha a pasta do projeto
+
+4. Clique em Build > Build Bundle(s) / APK(s) > Build APK(s)
+
+5. Aguarde a compilação
+
+════════════════════════════════════════════════════════════════════════════════
+ O QUE ACONTECE DURANTE A COMPILAÇÃO
+════════════════════════════════════════════════════════════════════════════════
+
+Na PRIMEIRA VEZ:
+
+1. Gradle faz download de si mesmo (~100MB)
+2. Gradle faz download do JDK 17 (~150MB)
+3. Gradle faz download do Android SDK (~2GB) - Pode levar tempo!
+4. Gradle faz download de dependências
+5. Gradle compila o código Kotlin
+6. Gradle gera o APK (~5-10MB)
+
+Tempo total: 15-30 minutos (depende da internet)
+
+Nas próximas compilações: 2-5 minutos (muito mais rápido!)
+
+════════════════════════════════════════════════════════════════════════════════
+ SE DER ERRO
+════════════════════════════════════════════════════════════════════════════════
+
+ERRO: "Could not download gradle"
+→ Problema de internet. Tente novamente mais tarde.
+
+ERRO: "JAVA_HOME not set"
+→ Gradle vai fazer download do JDK automaticamente, ignore esse erro.
+
+ERRO: "SDK not found"
+→ Gradle vai fazer download do SDK automaticamente.
+
+ERRO: "No matching variant"
+→ Execute: gradlew.bat clean (limpa cache)
+  Depois: gradlew.bat assembleDebug novamente
+
+════════════════════════════════════════════════════════════════════════════════
+ DEPOIS QUE COMPILAR
+════════════════════════════════════════════════════════════════════════════════
+
+APK está em:
+  app\build\outputs\apk\debug\app-debug.apk
+
+INSTALAR NO CELULAR:
+
+Via USB:
+  1. Conecte o Samsung A15 ao PC
+  2. Execute: adb install -r app\build\outputs\apk\debug\app-debug.apk
+  3. Pronto!
+
+Via Arquivo:
+  1. Copie app\build\outputs\apk\debug\app-debug.apk
+  2. Envie para o celular (WhatsApp, Drive, etc)
+  3. Abra no celular e instale
+
+════════════════════════════════════════════════════════════════════════════════
+ VERIFICAÇÃO
+════════════════════════════════════════════════════════════════════════════════
+
+Depois de compilar, verifique se o APK existe:
+
+No Windows Explorer:
+  → Vá em: app\build\outputs\apk\debug\
+  → Procure por: app-debug.apk
+  → Deve ter entre 5-10 MB
+
+════════════════════════════════════════════════════════════════════════════════
+ RESUMO RÁPIDO
+════════════════════════════════════════════════════════════════════════════════
+
+╔════════════════════════════════════════════╗
+║ COMECE AQUI: Double-click build_local.bat ║
+║                                            ║
+║ Pronto! Deixe compilar (15 min primeira   ║
+║ vez, 2-5 min depois)                      ║
+║                                            ║
+║ Depois instale no celular com:             ║
+║ adb install -r app\build\outputs\...     ║
+╚════════════════════════════════════════════╝
+
+════════════════════════════════════════════════════════════════════════════════
+
+Versão: 1.0
+Data: 2026-12-07
+Status: ✅ Pronto para compilar
+
+Boa sorte! 🚀
+
+════════════════════════════════════════════════════════════════════════════════

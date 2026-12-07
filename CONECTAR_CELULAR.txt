@@ -1,0 +1,166 @@
+════════════════════════════════════════════════════════════════════════════════
+                    CONECTAR CELULAR AO PC VIA USB
+════════════════════════════════════════════════════════════════════════════════
+
+Você tem 2 opções. Escolha uma:
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 1: VIA USB COM DEPURAÇÃO (RECOMENDADO)
+════════════════════════════════════════════════════════════════════════════════
+
+PASSO 1: Ativar Opções de Desenvolvedor no Celular
+─────────────────────────────────────────────────
+
+1. No Samsung A15, vá em: Configurações
+2. Procure por: "Sobre o telefone"
+3. Clique em: "Número de versão"
+4. Pressione 7 VEZES em "Número de versão"
+5. Vai aparecer mensagem: "Você é desenvolvedor agora!"
+
+Pronto! Opções de Desenvolvedor ativadas.
+
+
+PASSO 2: Ativar Depuração USB
+────────────────────────────
+
+1. Volte em: Configurações
+2. Vá em: Opções de desenvolvedor (ou Sistema > Opções de desenvolvedor)
+3. Procure por: "Depuração USB"
+4. ATIVE (clique no toggle)
+5. Uma caixa de diálogo pode aparecer, clique "OK"
+
+Pronto!
+
+
+PASSO 3: Conectar ao PC
+──────────────────────
+
+1. Pegue um cabo USB
+2. Conecte o Samsung A15 ao PC
+3. Uma notificação pode aparecer no celular
+4. Clique em: "Permitir" (autorizar depuração)
+5. Se pedir para lembrar, marque a caixa
+
+Pronto! Celular conectado ao PC.
+
+
+PASSO 4: Verificar Conexão
+──────────────────────────
+
+No PC:
+
+1. Abra PowerShell
+2. Digite: adb devices
+3. Deve aparecer algo como:
+
+   List of attached devices
+   emulator-5554          device
+
+Se aparecer "device" = conectado com sucesso! ✓
+
+
+PASSO 5: Instalar App
+────────────────────
+
+Duplo-clique em: instalar_celular.bat
+
+Ou execute no PowerShell:
+
+   adb install -r app\build\outputs\apk\debug\app-debug.apk
+
+Aguarde "Success"
+
+Pronto! App instalado! 🎉
+
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 2: SEM DEPURAÇÃO USB (Transferência de Arquivo)
+════════════════════════════════════════════════════════════════════════════════
+
+Se não conseguir ativar Depuração USB:
+
+PASSO 1: Conectar em Modo Transferência
+────────────────────────────────────────
+
+1. Conecte celular ao PC com cabo USB
+2. Deslize para baixo na tela do celular (notificações)
+3. Clique em: "Conexão USB"
+4. Selecione: "Transferir arquivos" ou "Transferir imagens"
+5. Uma pasta deve aparecer no PC
+
+Pronto! Celular conectado.
+
+
+PASSO 2: Copiar APK
+──────────────────
+
+1. No PC, copie: app\build\outputs\apk\debug\app-debug.apk
+2. Cole na pasta do celular que apareceu
+
+
+PASSO 3: Instalar
+────────────────
+
+1. No celular, procure pelo arquivo app-debug.apk
+2. Clique nele
+3. Clique em "Instalar"
+4. Se pedir "Instalar de fonte desconhecida":
+   → Configurações > Apps > Menu > "Permitir de fontes desconhecidas"
+5. Clique novamente no app-debug.apk
+6. Clique "Instalar"
+
+Pronto! 🎉
+
+
+════════════════════════════════════════════════════════════════════════════════
+ QUAL MODO ESCOLHER?
+════════════════════════════════════════════════════════════════════════════════
+
+╔════════════════════════════════════════════════════════════════╗
+║ OPÇÃO 1 (Depuração USB)                                       ║
+║ ✓ Mais rápido                                                  ║
+║ ✓ Um clique (instalar_celular.bat)                           ║
+║ ✗ Precisa ativar Opções de Desenvolvedor                     ║
+║                                                                ║
+║ Recomendação: COMECE COM ESTA                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+╔════════════════════════════════════════════════════════════════╗
+║ OPÇÃO 2 (Transferência de Arquivo)                           ║
+║ ✓ Mais simples                                                ║
+║ ✓ Sem ativar desenvolvedor                                   ║
+║ ✗ Mais passos                                                 ║
+║ ✗ Mais lento                                                  ║
+║                                                                ║
+║ Use se OPÇÃO 1 não funcionar                                 ║
+╚════════════════════════════════════════════════════════════════╝
+
+
+════════════════════════════════════════════════════════════════════════════════
+ SE NÃO CONECTAR
+════════════════════════════════════════════════════════════════════════════════
+
+Problema: "adb devices" mostra lista vazia
+
+Solução:
+  1. Desconecte e reconecte o cabo
+  2. Autorize depuração no celular (clique "Permitir")
+  3. Tente outro cabo USB
+  4. Reinicie o celular
+  5. Reinicie o PC
+
+
+Problema: ADB não encontrado
+
+Solução:
+  1. Instale Android SDK Platform Tools
+  2. Ou use OPÇÃO 2 (transferência de arquivo)
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+COMECE COM: OPÇÃO 1 (Depuração USB)
+
+🚀 Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

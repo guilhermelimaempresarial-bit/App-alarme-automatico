@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Robot Head - Minimalist White Design -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Main head (rounded rectangle) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,20 L80,20 Q90,20 90,30 L90,65 Q90,75 80,75 L28,75 Q18,75 18,65 L18,30 Q18,20 28,20 Z" />
+
+    <!-- Left ear -->
+    <circle
+        android:cx="15"
+        android:cy="38"
+        android:r="6"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Right ear -->
+    <circle
+        android:cx="93"
+        android:cy="38"
+        android:r="6"
+        android:fillColor="#FFFFFF" />
+
+    <!-- Left eye -->
+    <circle
+        android:cx="35"
+        android:cy="38"
+        android:r="4"
+        android:fillColor="#000000" />
+
+    <!-- Right eye -->
+    <circle
+        android:cx="73"
+        android:cy="38"
+        android:r="4"
+        android:fillColor="#000000" />
+
+    <!-- Mouth (simple line) -->
+    <path
+        android:strokeColor="#000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M38,52 L70,52" />
+
+</vector>

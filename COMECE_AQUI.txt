@@ -1,0 +1,120 @@
+╔════════════════════════════════════════════════════════════════════════╗
+║                     AGENDA ALARM - COMECE AQUI                        ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+Bem-vindo! Este app Android cria alarmes automaticamente quando você recebe
+notificações da Google Agenda.
+
+═══════════════════════════════════════════════════════════════════════════
+ PASSO 1: PREPARAR O AMBIENTE (Execute UMA VEZ)
+═══════════════════════════════════════════════════════════════════════════
+
+1. Abra PowerShell como ADMINISTRADOR
+2. Vá para esta pasta:
+   
+   cd "C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm"
+
+3. Execute o script de instalação:
+   
+   Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+   .\install-sdk.ps1
+
+4. Siga as instruções na tela
+
+5. Feche PowerShell completamente
+
+═══════════════════════════════════════════════════════════════════════════
+ PASSO 2: COMPILAR O APP
+═══════════════════════════════════════════════════════════════════════════
+
+1. Abra PowerShell NORMAL na pasta do projeto:
+   
+   cd "C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm"
+
+2. Configure variáveis (copy & paste):
+   
+   $env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
+   $env:ANDROID_HOME = "C:\Android\sdk"
+
+3. Compile o app:
+   
+   .\gradlew.bat assembleDebug
+
+4. Aguarde 5-10 minutos (na primeira vez demora mais)
+
+5. Se der sucesso, você verá: "BUILD SUCCESSFUL"
+
+═══════════════════════════════════════════════════════════════════════════
+ PASSO 3: INSTALAR NO CELULAR
+═══════════════════════════════════════════════════════════════════════════
+
+OPÇÃO A: Via USB (Recomendado)
+─────────────────────────────
+1. Conecte o Samsung A15 ao PC
+2. Ative "Modo de Desenvolvedor" no celular
+3. No PowerShell, execute:
+   
+   adb install -r app\build\outputs\apk\debug\app-debug.apk
+
+OPÇÃO B: Via arquivo
+──────────────────
+1. Copie: app\build\outputs\apk\debug\app-debug.apk
+2. Envie para o celular (WhatsApp, Drive, etc)
+3. Abra no celular e instale
+
+═══════════════════════════════════════════════════════════════════════════
+ PASSO 4: CONFIGURAR PERMISSÕES (Execute NO CELULAR)
+═══════════════════════════════════════════════════════════════════════════
+
+1. Abra o app "Agenda Alarm" no celular
+
+2. Clique em cada botão nesta ordem:
+   ✓ "Ativar Acesso a Notificações"
+   ✓ "Permitir Sobrepor Outros Apps"
+   ✓ "Desativar Economia de Bateria"
+
+3. Configure o tempo em minutos (padrão: 9)
+
+4. Clique em "Testar Alarme" para verificar
+
+═══════════════════════════════════════════════════════════════════════════
+ PRONTO!
+═══════════════════════════════════════════════════════════════════════════
+
+Agora quando você receber uma notificação da Google Agenda, o app
+automaticamente criará um alarme no Relógio do Google.
+
+═══════════════════════════════════════════════════════════════════════════
+ DOCUMENTAÇÃO COMPLETA
+═══════════════════════════════════════════════════════════════════════════
+
+Leia estes arquivos para mais informações:
+
+- README.md ............. Documentação completa do projeto
+- SETUP_SDK.md .......... Guia detalhado de setup do Android SDK
+- AndroidManifest.xml .. Permissões e configuração do app
+
+═══════════════════════════════════════════════════════════════════════════
+ TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════
+
+"command not found: gradle"
+→ Execute: Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+
+"Build failed - SDK not found"
+→ Certifique-se que ANDROID_HOME está em C:\Android\sdk
+
+"APK não instala"
+→ Tente: adb uninstall com.exemplo.agendaalarm (depois tente instalar novamente)
+
+"Alarme não funciona"
+→ Verifique todas as 3 permissões no app
+→ Desative Economia de Bateria completamente
+
+═══════════════════════════════════════════════════════════════════════════
+
+Precisa de ajuda? Consulte:
+- README.md (documentação completa)
+- SETUP_SDK.md (problemas com SDK)
+
+Boa sorte! 🚀

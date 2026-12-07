@@ -1,0 +1,114 @@
+════════════════════════════════════════════════════════════════════════════════
+              JAVA NÃO FOI INSTALADO - SOLUÇÃO FÁCIL
+════════════════════════════════════════════════════════════════════════════════
+
+O instalador pode ter sido cancelado. Vou te mostrar a forma MAIS FÁCIL:
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 1: USAR JAVA JÁ BAIXADO (SE VOCÊ TEM O .ZIP)
+════════════════════════════════════════════════════════════════════════════════
+
+Se você baixou o arquivo .zip do Temurin:
+
+1. Procure pelo arquivo: OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip
+
+2. Descompacte em qualquer lugar (ex: Downloads)
+
+3. Uma pasta vai aparecer: jdk-17.0.21.1+2
+
+4. Copie essa pasta para:
+   C:\Users\guilherme.lima_nimbi\java-tools\
+
+5. Renomeie para: jdk-17
+
+   Resultado final:
+   C:\Users\guilherme.lima_nimbi\java-tools\jdk-17
+
+6. Abra PowerShell e execute:
+   
+   $env:JAVA_HOME = "C:\Users\guilherme.lima_nimbi\java-tools\jdk-17"
+   $env:Path += ";$env:JAVA_HOME\bin"
+   java -version
+
+7. Se aparecer a versão = OK!
+
+8. Duplo-clique: build_simples.bat
+
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 2: REINSTALAR VIA INSTALLER
+════════════════════════════════════════════════════════════════════════════════
+
+Se você tem o instalador (.msi):
+
+1. Procure pelo arquivo: Eclipse Temurin JDK with Hotspot 17.0.21.1+2 Setup
+
+   Ou procure em: Downloads
+
+2. Clique para abrir
+
+3. IMPORTANTE: Deixe TUDO COM AS OPÇÕES PADRÃO
+   
+   • Clique "Next"
+   • Clique "Next"
+   • Marque "Set JAVA_HOME variable"
+   • Clique "Install"
+   • Clique "Finish"
+
+4. REINICIE O COMPUTADOR (importante!)
+
+5. Depois abra PowerShell e execute:
+   
+   java -version
+
+   Se aparecer a versão = OK!
+
+6. Duplo-clique: build_simples.bat
+
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 3: BAIXAR TUDO DE NOVO (Mais seguro)
+════════════════════════════════════════════════════════════════════════════════
+
+Se nada funcionar, baixe tudo novamente:
+
+1. Vá em: https://adoptium.net/temurin/releases/?version=17
+
+2. Clique em: JDK 17 LTS
+
+3. Procure por: "Windows x64" (na coluna SO)
+
+4. Clique em: ".msi" (não em .zip)
+
+5. Aguarde o download (5-10 minutos)
+
+6. Execute o instalador (.msi)
+
+7. Deixe tudo padrão
+
+8. Clique "Next" até "Finish"
+
+9. REINICIE O PC
+
+10. Abra PowerShell e teste:
+    java -version
+
+11. Se funcionar, duplo-clique: build_simples.bat
+
+
+════════════════════════════════════════════════════════════════════════════════
+ SE AINDA NÃO FUNCIONAR
+════════════════════════════════════════════════════════════════════════════════
+
+Tente a OPÇÃO 1 (manual com .zip) - é a mais confiável!
+
+Ou me avise exatamente qual erro aparece.
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+Recomendo: OPÇÃO 1 ou OPÇÃO 3
+
+🚀 Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

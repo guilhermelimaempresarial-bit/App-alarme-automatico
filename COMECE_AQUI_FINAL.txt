@@ -1,0 +1,43 @@
+════════════════════════════════════════════════════════════════════════════════
+                            COMECE AQUI!
+════════════════════════════════════════════════════════════════════════════════
+
+SEU APP ESTÁ 100% PRONTO!
+
+════════════════════════════════════════════════════════════════════════════════
+ 3 CLIQUES E PRONTO
+════════════════════════════════════════════════════════════════════════════════
+
+1️⃣ Na pasta do projeto, duplo-clique em:
+   setup_java.ps1
+   
+   (Aguarde 5-10 minutos)
+
+2️⃣ Duplo-clique em:
+   build_simples.bat
+   
+   (Aguarde 15 minutos primeira vez)
+
+3️⃣ Leia:
+   FORMA_MAIS_FACIL.txt
+   
+   (Vai te mostrar como enviar para o celular)
+
+
+════════════════════════════════════════════════════════════════════════════════
+ RESULTADO
+════════════════════════════════════════════════════════════════════════════════
+
+Depois desses 3 passos:
+
+✓ APK gerado
+✓ Pronto para enviar ao celular
+✓ Pronto para instalar e usar
+
+════════════════════════════════════════════════════════════════════════════════
+
+COMECE: Duplo-clique em setup_java.ps1
+
+🚀 Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

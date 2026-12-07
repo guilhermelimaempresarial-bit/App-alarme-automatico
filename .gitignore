@@ -1,0 +1,60 @@
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android Studio
+.idea/
+*.apk
+*.aps
+*.arsc
+*.dex
+*.dll
+*.exe
+*.o
+*.so
+*.zip
+.DS_Store
+bin/
+build/
+captures/
+gen/
+libs/
+local.properties
+
+# IDE
+.classpath
+.c9/
+*.class
+*.jar
+*.log
+*.pyc
+*.swp
+.cproject
+.externalToolBuilders/
+.loadpath
+.project
+.properties
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.AppleDouble
+.LSOverride
+._*
+.apdisk
+.directory
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.Spotlight-V100
+.Trashes
+
+# Misc
+*.iml
+out/
+*.iws
+*.ipr

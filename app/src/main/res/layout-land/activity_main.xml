@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_medium">
+
+        <!-- Header Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="@dimen/spacing_medium"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Agenda Alarm"
+                android:textSize="@dimen/text_size_title"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="@dimen/spacing_small" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cria alarmes automaticamente no Google Relógio quando recebe notificações"
+                android:textSize="@dimen/text_size_small"
+                android:textColor="@color/text_secondary" />
+
+        </LinearLayout>
+
+        <!-- Configuration and Permissions in Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:gravity="center_vertical">
+
+            <!-- Configuration Card -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:background="@drawable/card_background"
+                android:padding="@dimen/spacing_medium"
+                android:layout_marginEnd="@dimen/spacing_small"
+                android:elevation="2dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="⏰ Config"
+                    android:textSize="@dimen/text_size_large"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginBottom="@dimen/spacing_small" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="@dimen/spacing_small">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Min"
+                        android:textSize="@dimen/text_size_small"
+                        android:textColor="@color/text_primary" />
+
+                    <EditText
+                        android:id="@+id/etMinutos"
+                        android:layout_width="60dp"
+                        android:layout_height="@dimen/input_height"
+                        android:inputType="number"
+                        android:text="9"
+                        android:gravity="center"
+                        android:textSize="@dimen/text_size_xlarge"
+                        android:textColor="@color/primary"
+                        android:background="@drawable/input_background"
+                        android:padding="@dimen/spacing_small" />
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnSalvarConfig"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:text="Salvar"
+                    android:textSize="@dimen/text_size_small"
+                    android:textColor="@color/text_white"
+                    android:background="@drawable/button_primary"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+            <!-- Permissions Card -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:orientation="vertical"
+                android:background="@drawable/card_background"
+                android:padding="@dimen/spacing_medium"
+                android:elevation="2dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🔐 Permissões"
+                    android:textSize="@dimen/text_size_large"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginBottom="@dimen/spacing_small" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="@dimen/spacing_small">
+
+                    <Button
+                        android:id="@+id/btnAbrirNotificacoes"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="1️⃣ Not"
+                        android:textSize="@dimen/text_size_small"
+                        android:textColor="@color/text_white"
+                        android:background="@drawable/button_primary"
+                        android:textAllCaps="false"
+                        android:layout_marginEnd="@dimen/spacing_small" />
+
+                    <Button
+                        android:id="@+id/btnAbrirSobrePosicao"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="2️⃣ App"
+                        android:textSize="@dimen/text_size_small"
+                        android:textColor="@color/text_white"
+                        android:background="@drawable/button_primary"
+                        android:textAllCaps="false"
+                        android:layout_marginEnd="@dimen/spacing_small" />
+
+                    <Button
+                        android:id="@+id/btnAbrirBateria"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="3️⃣ Bat"
+                        android:textSize="@dimen/text_size_small"
+                        android:textColor="@color/text_white"
+                        android:background="@drawable/button_primary"
+                        android:textAllCaps="false" />
+
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnTestar"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:text="🧪 Testar"
+                    android:textSize="@dimen/text_size_small"
+                    android:textColor="@color/text_white"
+                    android:background="@drawable/button_accent"
+                    android:textAllCaps="false" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

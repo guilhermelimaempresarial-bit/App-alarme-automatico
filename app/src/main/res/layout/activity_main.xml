@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_large">
+
+        <!-- Header Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="@dimen/spacing_large"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Agenda Alarm"
+                android:textSize="@dimen/text_size_title"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="@dimen/spacing_small" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cria alarmes automaticamente no Google Relógio quando recebe notificações"
+                android:textSize="@dimen/text_size_small"
+                android:textColor="@color/text_secondary"
+                android:lineSpacingExtra="2dp" />
+
+        </LinearLayout>
+
+        <!-- Configuration Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="@dimen/spacing_large"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:elevation="2dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⏰ Configuração"
+                android:textSize="@dimen/text_size_large"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="@dimen/spacing_medium" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="@dimen/spacing_medium">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Minutos antes da reunião"
+                    android:textSize="@dimen/text_size_medium"
+                    android:textColor="@color/text_primary" />
+
+                <EditText
+                    android:id="@+id/etMinutos"
+                    android:layout_width="80dp"
+                    android:layout_height="@dimen/input_height"
+                    android:inputType="number"
+                    android:text="9"
+                    android:gravity="center"
+                    android:textSize="@dimen/text_size_xlarge"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary"
+                    android:background="@drawable/input_background"
+                    android:padding="@dimen/spacing_small" />
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnSalvarConfig"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:text="💾 Salvar Configuração"
+                android:textSize="@dimen/text_size_medium"
+                android:textColor="@color/text_white"
+                android:background="@drawable/button_primary"
+                android:textAllCaps="false"
+                android:stateListAnimator="@null" />
+
+        </LinearLayout>
+
+        <!-- Permissions Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="@dimen/spacing_large"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:elevation="2dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔐 Ativar Permissões"
+                android:textSize="@dimen/text_size_large"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="@dimen/spacing_medium" />
+
+            <Button
+                android:id="@+id/btnAbrirNotificacoes"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:text="1️⃣ Acesso a Notificações"
+                android:textSize="@dimen/text_size_medium"
+                android:textColor="@color/text_white"
+                android:background="@drawable/button_primary"
+                android:textAllCaps="false"
+                android:layout_marginBottom="@dimen/spacing_small"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnAbrirSobrePosicao"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:text="2️⃣ Sobrepor Outros Apps"
+                android:textSize="@dimen/text_size_medium"
+                android:textColor="@color/text_white"
+                android:background="@drawable/button_primary"
+                android:textAllCaps="false"
+                android:layout_marginBottom="@dimen/spacing_small"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnAbrirBateria"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:text="3️⃣ Desativar Economia de Bateria"
+                android:textSize="@dimen/text_size_medium"
+                android:textColor="@color/text_white"
+                android:background="@drawable/button_primary"
+                android:textAllCaps="false"
+                android:stateListAnimator="@null" />
+
+        </LinearLayout>
+
+        <!-- Action Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="@dimen/spacing_large"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:elevation="2dp">
+
+            <Button
+                android:id="@+id/btnTestar"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:text="🧪 Testar Alarme"
+                android:textSize="@dimen/text_size_medium"
+                android:textColor="@color/text_white"
+                android:background="@drawable/button_accent"
+                android:textAllCaps="false"
+                android:stateListAnimator="@null" />
+
+        </LinearLayout>
+
+        <!-- Info Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/primary_light"
+            android:padding="@dimen/spacing_large"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:layout_marginBottom="@dimen/spacing_large">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ℹ️ Como usar"
+                android:textSize="@dimen/text_size_medium"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:layout_marginBottom="@dimen/spacing_small" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="1. Clique em cada permissão acima para ativar\n2. Configure quantos minutos deseja de aviso\n3. Clique em Testar para verificar\n4. Pronto! O alarme funcionará automaticamente"
+                android:textSize="@dimen/text_size_small"
+                android:textColor="@color/text_secondary"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,51 @@
+════════════════════════════════════════════════════════════════════════════════
+                       ✅ SOLUÇÃO: INSTALAR JAVA
+════════════════════════════════════════════════════════════════════════════════
+
+Seu erro foi:
+  "JAVA_HOME is not set and no 'java' command could be found in your PATH"
+
+SOLUÇÃO (3 CLIQUES):
+════════════════════════════════════════════════════════════════════════════════
+
+PASSO 1:
+  Vá para a pasta:
+  C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm
+
+PASSO 2:
+  Procure pelo arquivo: setup_java.ps1
+
+PASSO 3:
+  Duplo-clique nele!
+
+O SCRIPT VAI:
+  ✓ Baixar JDK 17 (5-10 minutos)
+  ✓ Instalar no seu usuário
+  ✓ Configurar JAVA_HOME
+  ✓ Fechar sozinho quando terminar
+
+════════════════════════════════════════════════════════════════════════════════
+ DEPOIS
+════════════════════════════════════════════════════════════════════════════════
+
+Depois que o setup_java.ps1 terminar:
+
+1. Duplo-clique em: build_local.bat
+
+Pronto! Seu app vai compilar! 🎉
+
+════════════════════════════════════════════════════════════════════════════════
+ SE NÃO CONSEGUIR
+════════════════════════════════════════════════════════════════════════════════
+
+Leia: JAVA_ERRO.txt (na mesma pasta)
+
+Tem soluções manuais e alternativas.
+
+════════════════════════════════════════════════════════════════════════════════
+
+Comece agora: setup_java.ps1
+
+🚀 Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

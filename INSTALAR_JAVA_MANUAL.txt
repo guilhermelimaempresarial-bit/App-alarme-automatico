@@ -1,0 +1,128 @@
+════════════════════════════════════════════════════════════════════════════════
+              INSTALAR JAVA MANUALMENTE (MAIS SIMPLES)
+════════════════════════════════════════════════════════════════════════════════
+
+Se o script automático falhar, faz manual que é bem simples!
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 1: BAIXAR JAVA
+════════════════════════════════════════════════════════════════════════════════
+
+1. Abra no navegador (Chrome, Firefox, Edge, qualquer um):
+
+   https://adoptium.net/temurin/releases/?version=17
+
+2. Vai aparecer uma página com várias versões
+
+3. Procure por: "Windows x64" (na coluna de SO)
+
+4. Clique em: ".zip" (não em .msi)
+
+   Vai baixar um arquivo tipo: OpenJDK17U-jdk_x64_windows_hotspot_17.0.X_X.zip
+
+5. Aguarde o download (5-10 minutos)
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 2: DESCOMPACTAR
+════════════════════════════════════════════════════════════════════════════════
+
+1. Abra Windows Explorer
+
+2. Vá em: Downloads (ou onde você baixou)
+
+3. Procure pelo arquivo: OpenJDK17U-jdk_x64_windows_hotspot_17.0.X_X.zip
+
+4. Clique com botão direito
+
+5. Selecione: "Extrair tudo..."
+
+6. Uma nova pasta vai aparecer
+
+7. Dentro dela tem uma pasta tipo "jdk-17.0.X+X"
+
+8. Copie essa pasta
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 3: COLAR NO LOCAL CERTO
+════════════════════════════════════════════════════════════════════════════════
+
+1. Crie uma pasta:
+   C:\Users\guilherme.lima_nimbi\java-tools
+
+2. Cole a pasta jdk-17 lá
+
+3. Renomeie para: jdk-17 (se tiver outro nome)
+
+Resultado final:
+   C:\Users\guilherme.lima_nimbi\java-tools\jdk-17
+
+Dentro dela deve ter: bin, lib, conf, etc
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 4: CONFIGURAR (IMPORTANTE!)
+════════════════════════════════════════════════════════════════════════════════
+
+Abra PowerShell e execute:
+
+$env:JAVA_HOME = "C:\Users\guilherme.lima_nimbi\java-tools\jdk-17"
+$env:Path += ";$env:JAVA_HOME\bin"
+
+Depois teste:
+
+java -version
+
+Deve aparecer algo como:
+
+   openjdk version "17.0.X" ...
+
+Se aparecer a versão = OK!
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 5: COMPILAR O APP
+════════════════════════════════════════════════════════════════════════════════
+
+Depois que Java estiver instalado e testado:
+
+Duplo-clique em: build_simples.bat
+
+Aguarde (15 minutos primeira vez)
+
+Pronto! APK gerado!
+
+
+════════════════════════════════════════════════════════════════════════════════
+ RESUMO RÁPIDO
+════════════════════════════════════════════════════════════════════════════════
+
+1. Baixe: https://adoptium.net/temurin/releases/?version=17 (Windows x64 .zip)
+
+2. Descompacte
+
+3. Copie a pasta jdk-17 para:
+   C:\Users\guilherme.lima_nimbi\java-tools\
+
+4. No PowerShell:
+   $env:JAVA_HOME = "C:\Users\guilherme.lima_nimbi\java-tools\jdk-17"
+
+5. Teste: java -version
+
+6. Duplo-clique: build_simples.bat
+
+Pronto! 🎉
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+Se tiver problema em qualquer passo, leia as instruções acima novamente.
+
+Depois de tudo pronto:
+
+👉 Duplo-clique: build_simples.bat
+
+🚀 Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

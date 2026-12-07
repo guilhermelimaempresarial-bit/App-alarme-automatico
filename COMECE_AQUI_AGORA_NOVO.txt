@@ -1,0 +1,78 @@
+════════════════════════════════════════════════════════════════════════════════
+                         COMECE AQUI (NOVO!)
+════════════════════════════════════════════════════════════════════════════════
+
+SEU APP ESTÁ PRONTO! Aqui está como fazer funcionar:
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 1: INSTALAR JAVA (Primeira vez apenas)
+════════════════════════════════════════════════════════════════════════════════
+
+Na pasta do projeto (C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm):
+
+OPÇÃO A: Usando PowerShell (Automático):
+  1. Clique com botão direito em: setup_java.ps1
+  2. Selecione: "Executar com PowerShell"
+  3. Clique em "Executar de qualquer forma" (se pedir)
+  4. Aguarde (5-10 minutos)
+  5. PowerShell fecha sozinho
+
+OPÇÃO B: Pelo cmd:
+  powershell -NoProfile -ExecutionPolicy Bypass -File setup_java.ps1
+
+Depois que terminar, feche o PowerShell e continue no PASSO 2.
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 2: COMPILAR O APP
+════════════════════════════════════════════════════════════════════════════════
+
+Depois que Java estiver instalado:
+
+Duplo-clique em um destes (tente nesta ordem):
+
+1️⃣ build_simples.bat (Recomendado - mais rápido)
+   
+   OU
+
+2️⃣ build_local.bat (Se o anterior não funcionar)
+
+Aguarde a compilação (15 minutos primeira vez, 2-5 min depois)
+
+Resultado esperado:
+  "SUCESSO!" com indicacao do arquivo gerado
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 3: INSTALAR NO CELULAR
+════════════════════════════════════════════════════════════════════════════════
+
+Depois que o APK for gerado:
+
+Duplo-clique em: instalar_celular.bat
+
+OU
+
+Copie app\build\outputs\apk\debug\app-debug.apk para o celular
+
+
+════════════════════════════════════════════════════════════════════════════════
+ RESUMO RÁPIDO
+════════════════════════════════════════════════════════════════════════════════
+
+1. setup_java.ps1          (primeira vez)
+   ↓
+2. build_simples.bat       (compilar)
+   ↓
+3. instalar_celular.bat    (instalar)
+   ↓
+4. App no celular!         🎉
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+Comece: setup_java.ps1
+
+🚀 Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

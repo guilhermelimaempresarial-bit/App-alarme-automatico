@@ -1,0 +1,242 @@
+════════════════════════════════════════════════════════════════════════════════
+              COMPILAR NO GITHUB ACTIONS - GUIA COMPLETO
+════════════════════════════════════════════════════════════════════════════════
+
+Usar GitHub Actions é simples: você faz push do projeto, GitHub compila automaticamente,
+e você baixa o APK. Sem pagar nada!
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 1: CRIAR CONTA NO GITHUB (se não tiver)
+════════════════════════════════════════════════════════════════════════════════
+
+1. Abra: https://github.com
+
+2. Clique em "Sign Up"
+
+3. Use seu email pessoal (ou Gmail)
+
+4. Confirme o email
+
+5. Pronto!
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 2: CRIAR UM NOVO REPOSITÓRIO
+════════════════════════════════════════════════════════════════════════════════
+
+NO GITHUB (navegador):
+
+1. Clique no "+" (canto superior direito)
+
+2. Escolha: "New repository"
+
+3. Preencha:
+   - Repository name: AgendaAlarm
+   - Description: App que cria alarmes no Google Clock a partir de notificações do Google Agenda
+   - Visibility: Public (ou Private, não importa)
+
+4. Clique em "Create repository"
+
+5. Você vai ver instruções. IGNORE TUDO POR AGORA.
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 3: PREPARAR GIT NO SEU COMPUTADOR
+════════════════════════════════════════════════════════════════════════════════
+
+NO SEU COMPUTADOR (PowerShell):
+
+1. Abra PowerShell
+
+2. Vá para a pasta do projeto:
+   cd "C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm"
+
+3. Configure Git com seu nome e email:
+   git config --global user.name "Seu Nome"
+   git config --global user.email "seu.email@gmail.com"
+
+4. Inicialize o repositório:
+   git init
+
+5. Adicione todos os arquivos:
+   git add .
+
+6. Faça o primeiro commit:
+   git commit -m "Primeira versão do Agenda Alarm"
+
+7. Mude o nome da branch para "main" (se necessário):
+   git branch -M main
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 4: CONECTAR AO GITHUB
+════════════════════════════════════════════════════════════════════════════════
+
+NO POWERSHELL (você já está na pasta do projeto):
+
+1. Adicione o repositório remoto do GitHub. Copie o comando que aparece no GitHub:
+
+   git remote add origin https://github.com/SEU_USUARIO/AgendaAlarm.git
+
+   (Substitua SEU_USUARIO pelo seu usuário do GitHub)
+
+2. Verifique se funcionou:
+   git remote -v
+
+3. Faça o push (enviar arquivos para GitHub):
+   git push -u origin main
+
+   Se pedir senha: Use um "Personal Access Token" do GitHub
+   
+   COMO GERAR TOKEN:
+   a) GitHub → Settings (canto superior direito)
+   b) Developer settings (lado esquerdo)
+   c) Personal access tokens → Tokens (classic)
+   d) Generate new token (classic)
+   e) Dê um nome: "GitPush"
+   f) Marque: repo (tudo)
+   g) Clique: Generate token
+   h) COPIE O TOKEN (você não vai ver de novo!)
+   i) Cole no PowerShell quando pedir senha
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 5: AGUARDAR A COMPILAÇÃO AUTOMÁTICA
+════════════════════════════════════════════════════════════════════════════════
+
+NO GITHUB (navegador):
+
+1. Vá para seu repositório: https://github.com/SEU_USUARIO/AgendaAlarm
+
+2. Clique em "Actions" (menu superior)
+
+3. Você vai ver um workflow rodando: "Build APK"
+
+4. Aguarde até ficar VERDE ✅ (5-10 minutos)
+
+5. Se ficar VERMELHO ❌, clique nele para ver o erro
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 6: BAIXAR O APK
+════════════════════════════════════════════════════════════════════════════════
+
+NO GITHUB (navegador):
+
+1. Va em "Actions"
+
+2. Clique no workflow mais recente (que virou verde)
+
+3. Role para baixo e procure por "Artifacts"
+
+4. Clique em "app-debug" para baixar
+
+5. Pronto! Você tem o APK!
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 7: INSTALAR NO CELULAR
+════════════════════════════════════════════════════════════════════════════════
+
+NO SEU COMPUTADOR:
+
+1. Encontre o app-debug.apk (geralmente em Downloads)
+
+2. Envie para seu celular:
+   - WhatsApp (abre o arquivo depois)
+   - Google Drive
+   - Email
+
+NO SEU CELULAR (Samsung A15):
+
+1. Abra o arquivo app-debug.apk
+
+2. Clique em "Instalar"
+
+3. Se pedir permissão, autorize
+
+4. Pronto! App instalado!
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PRÓXIMAS VEZES (depois de fazer mudanças no código)
+════════════════════════════════════════════════════════════════════════════════
+
+1. Faça as mudanças no seu código
+
+2. No PowerShell (na pasta do projeto):
+   git add .
+   git commit -m "Descrição da mudança"
+   git push
+
+3. GitHub Actions compila automaticamente
+
+4. Vá em Actions, baixe o novo APK
+
+5. Instale no celular (sobrescreve a versão anterior)
+
+
+════════════════════════════════════════════════════════════════════════════════
+ SE DER ERRO NA COMPILAÇÃO
+════════════════════════════════════════════════════════════════════════════════
+
+ERRO: "Build failed"
+  → Clique no workflow em Actions
+  → Role até "Build APK"
+  → Veja qual foi o erro exato
+  → Avise-me
+
+ERRO: "SDK not found"
+  → Pode ser versão do SDK incompatível
+  → Avise-me, ajusto o workflow
+
+ERRO: "Permission denied"
+  → Tente novamente o "git push"
+  → Se pedir senha de novo, use o Personal Access Token
+
+
+════════════════════════════════════════════════════════════════════════════════
+ RESUMO RÁPIDO (TODAS AS VEZES)
+════════════════════════════════════════════════════════════════════════════════
+
+PRIMEIRA VEZ:
+
+1. GitHub → New repository → AgendaAlarm
+
+2. PowerShell:
+   cd "C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm"
+   git init
+   git add .
+   git commit -m "Primeira versão"
+   git branch -M main
+   git remote add origin https://github.com/SEU_USUARIO/AgendaAlarm.git
+   git push -u origin main
+
+3. GitHub → Actions → Aguarde ficar VERDE ✅
+
+4. Baixe o APK em Artifacts
+
+5. Envie para celular
+
+
+PRÓXIMAS VEZES:
+
+1. Faça mudanças no código
+
+2. PowerShell:
+   git add .
+   git commit -m "Descrição da mudança"
+   git push
+
+3. GitHub compila automaticamente
+
+4. Baixe o novo APK
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+🚀 Comece: https://github.com/new
+
+Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

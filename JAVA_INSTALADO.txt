@@ -1,0 +1,65 @@
+════════════════════════════════════════════════════════════════════════════════
+              JAVA JÁ INSTALADO - COMECE AQUI!
+════════════════════════════════════════════════════════════════════════════════
+
+Você já instalou o Temurin! Ótimo!
+
+Agora é só 2 passos:
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 1: CONFIGURAR JAVA
+════════════════════════════════════════════════════════════════════════════════
+
+Na pasta do projeto:
+
+Duplo-clique em: configurar_java.bat
+
+Este script vai:
+  ✓ Encontrar onde Java foi instalado
+  ✓ Configurar JAVA_HOME automaticamente
+  ✓ Testar se Java funciona
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 2: COMPILAR O APP
+════════════════════════════════════════════════════════════════════════════════
+
+Depois que configurar_java.bat terminar:
+
+Duplo-clique em: build_simples.bat
+
+Aguarde (15 minutos primeira vez)
+
+Resultado:
+  ✓ APK gerado em: app\build\outputs\apk\debug\app-debug.apk
+
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 3: ENVIAR PARA CELULAR
+════════════════════════════════════════════════════════════════════════════════
+
+Leia: FORMA_MAIS_FACIL.txt
+
+Vai te mostrar como enviar o APK para o celular.
+
+
+════════════════════════════════════════════════════════════════════════════════
+ RESUMO RÁPIDO (2 CLIQUES)
+════════════════════════════════════════════════════════════════════════════════
+
+1️⃣ Duplo-clique: configurar_java.bat
+
+2️⃣ Duplo-clique: build_simples.bat
+
+3️⃣ Leia: FORMA_MAIS_FACIL.txt
+
+PRONTO! 🎉
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+COMECE: Duplo-clique em configurar_java.bat
+
+🚀 Boa sorte!
+
+════════════════════════════════════════════════════════════════════════════════

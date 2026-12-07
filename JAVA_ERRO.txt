@@ -1,0 +1,99 @@
+════════════════════════════════════════════════════════════════════════════════
+                    ERRO: JAVA_HOME NÃO CONFIGURADO
+════════════════════════════════════════════════════════════════════════════════
+
+Você recebeu o erro:
+  "JAVA_HOME is not set and no 'java' command could be found in your PATH"
+
+Isso significa que Java não está instalado no seu PC.
+
+SOLUÇÃO RÁPIDA (AUTOMÁTICA)
+════════════════════════════════════════════════════════════════════════════════
+
+Execute este script que faz tudo automaticamente:
+
+PowerShell.exe -NoProfile -ExecutionPolicy Bypass -File "setup_java.ps1"
+
+OU
+
+1. Abra Windows Explorer
+2. Vá para: C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm
+3. Clique com botão direito em: setup_java.ps1
+4. Selecione: "Executar com PowerShell"
+5. Clique em "Executar de qualquer forma" (se pedir)
+6. Aguarde o download (5-10 minutos)
+7. PowerShell vai fechar automaticamente quando terminar
+
+Pronto! Java instalado!
+
+════════════════════════════════════════════════════════════════════════════════
+ DEPOIS
+════════════════════════════════════════════════════════════════════════════════
+
+Depois que Java estiver instalado:
+
+1. Duplo-clique em: build_local.bat
+2. App vai compilar
+
+════════════════════════════════════════════════════════════════════════════════
+ SOLUÇÃO MANUAL (Se a automática não funcionar)
+════════════════════════════════════════════════════════════════════════════════
+
+1. Baixe JDK 17:
+   https://adoptium.net/temurin/releases/?version=17
+   
+   Clique em: "Windows x64" > ".zip"
+
+2. Descompacte em:
+   C:\Users\guilherme.lima_nimbi\java-tools\jdk-17
+
+3. Abra PowerShell e execute:
+
+   $env:JAVA_HOME = "C:\Users\guilherme.lima_nimbi\java-tools\jdk-17"
+   $env:Path += ";$env:JAVA_HOME\bin"
+
+4. Teste:
+   java -version
+
+5. Duplo-clique em: build_local.bat
+
+════════════════════════════════════════════════════════════════════════════════
+ OPÇÃO 2: Usar Android Studio
+════════════════════════════════════════════════════════════════════════════════
+
+Se tiver Android Studio instalado:
+
+1. Abra Android Studio
+2. Vá em: File > Settings > Build, Execution, Deployment > Build Tools > Gradle
+3. Selecione: "Use embedded JDK"
+4. Clique OK
+
+Depois duplo-clique em: build_local.bat
+
+════════════════════════════════════════════════════════════════════════════════
+ SE AINDA NÃO FUNCIONAR
+════════════════════════════════════════════════════════════════════════════════
+
+Verifique:
+
+1. Java está no PATH?
+   PowerShell: java -version
+   
+   Se aparecer a versão = OK
+   Se der erro = Java não está no PATH
+
+2. JAVA_HOME está definido?
+   PowerShell: $env:JAVA_HOME
+   
+   Se aparecer um caminho = OK
+   Se estiver vazio = Precisa configurar
+
+3. Reinicie PowerShell após instalar Java
+
+════════════════════════════════════════════════════════════════════════════════
+
+Comece com: setup_java.ps1
+
+Pronto! 🚀
+
+════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,265 @@
+════════════════════════════════════════════════════════════════════════════════
+                      INSTALAR NO SAMSUNG A15
+════════════════════════════════════════════════════════════════════════════════
+
+Depois que o APK for gerado, você pode instalar de 2 formas:
+
+════════════════════════════════════════════════════════════════════════════════
+ FORMA 1: VIA CABO USB (RECOMENDADO)
+════════════════════════════════════════════════════════════════════════════════
+
+PASSO 1: Preparar o Celular
+─────────────────────────────
+
+1. Pegue o Samsung A15
+2. Vá em: Configurações > Sobre o Telefone
+3. Procure por: "Número de versão"
+4. Pressione 7 vezes em "Número de versão"
+5. Volte em: Configurações > Opções de desenvolvedor
+6. ATIVE: "Depuração USB"
+
+Pronto! Celular preparado.
+
+
+PASSO 2: Conectar ao PC
+──────────────────────
+
+1. Pegue um cabo USB
+2. Conecte o Samsung A15 ao PC
+3. Uma notificação deve aparecer no celular
+4. Clique em "Permitir" (autorizar depuração)
+
+Pronto! PC reconhecerá o celular.
+
+
+PASSO 3: Verificar Conexão
+──────────────────────────
+
+1. Abra PowerShell no PC
+2. Execute: adb devices
+
+Você verá algo como:
+   List of attached devices
+   emulator-5554          device
+   
+Se aparecer "device" = celular conectado ✓
+
+
+PASSO 4: Instalar o App
+───────────────────────
+
+1. Abra PowerShell na pasta do projeto:
+   C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm
+
+2. Execute este comando:
+   
+   adb install -r app\build\outputs\apk\debug\app-debug.apk
+
+3. Aguarde uns segundos
+
+4. Se tudo der certo, verá:
+   "Success"
+
+Pronto! App instalado no celular! 🎉
+
+
+PASSO 5: Abrir o App
+────────────────────
+
+1. Vá ao celular
+2. Procure em Aplicativos por: "Agenda Alarm"
+3. Clique para abrir
+4. Siga as instruções na tela
+
+PRONTO! Seu app funcionando! 🚀
+
+
+════════════════════════════════════════════════════════════════════════════════
+ FORMA 2: VIA ARQUIVO (Sem Cabo/ADB)
+════════════════════════════════════════════════════════════════════════════════
+
+PASSO 1: Copiar o APK
+─────────────────────
+
+1. Abra a pasta:
+   C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm
+
+2. Vá em: app\build\outputs\apk\debug\
+
+3. Procure por: app-debug.apk
+
+4. COPIE esse arquivo (Ctrl+C)
+
+
+PASSO 2: Enviar para o Celular
+──────────────────────────────
+
+OPÇÃO A: Via WhatsApp
+  1. Abra WhatsApp no PC
+  2. Envie o arquivo para você mesmo (ou salve em Documentos)
+  3. No celular, abra WhatsApp e baixe o arquivo
+
+OPÇÃO B: Via Google Drive
+  1. Vá para: https://drive.google.com
+  2. Clique em "Upload de arquivos"
+  3. Selecione: app-debug.apk
+  4. No celular, abra Google Drive e baixe
+
+OPÇÃO C: Via Pen Drive
+  1. Plugue uma pen drive no PC
+  2. Cole o app-debug.apk nela
+  3. Plugue a pen drive no celular (com adaptador USB-C)
+  4. Acesse o arquivo
+
+
+PASSO 3: Instalar no Celular
+────────────────────────────
+
+1. No celular, procure pelo arquivo app-debug.apk
+2. Clique nele
+3. Uma tela de instalação aparecerá
+4. Clique em "Instalar"
+5. Se pedir permissão, clique "Instalar de qualquer forma"
+6. Aguarde a instalação
+
+Pronto! App instalado! 🎉
+
+
+════════════════════════════════════════════════════════════════════════════════
+ COMPARAÇÃO DAS FORMAS
+════════════════════════════════════════════════════════════════════════════════
+
+                    FORMA 1 (USB)       FORMA 2 (Arquivo)
+─────────────────────────────────────────────────────────
+Dificuldade         Média              Fácil
+Tempo               1 minuto           5-10 minutos
+Requer              Cabo USB + ADB     Nada
+Velocidade          Rápido             Mais lento
+Recomendação        ⭐⭐⭐⭐⭐          ⭐⭐⭐
+
+
+════════════════════════════════════════════════════════════════════════════════
+ INSTALAR ADB (Se não tiver)
+════════════════════════════════════════════════════════════════════════════════
+
+ADB (Android Debug Bridge) é uma ferramenta que permite instalar apps via USB.
+
+COMO INSTALAR ADB:
+
+1. Baixe Android SDK Platform Tools:
+   https://developer.android.com/tools/releases/platform-tools
+
+2. Descompacte em: C:\platform-tools
+
+3. Abra PowerShell e teste:
+   cd C:\platform-tools
+   .\adb.exe --version
+
+Pronto! ADB instalado.
+
+
+Para usar depois:
+
+   cd C:\platform-tools
+   .\adb.exe install -r "C:\caminho\do\app-debug.apk"
+
+
+════════════════════════════════════════════════════════════════════════════════
+ SE DER ERRO
+════════════════════════════════════════════════════════════════════════════════
+
+ERRO: "adb not found" ou "command not found"
+─────────────────────────────────────────────
+Solução: ADB não está no PATH
+  1. Instale Android SDK Platform Tools
+  2. Ou especifique o caminho completo:
+     C:\android\platform-tools\adb.exe install -r ...
+
+
+ERRO: "No devices found" ou "List of attached devices is empty"
+───────────────────────────────────────────────────────────────
+Solução: Celular não conectado
+  1. Verifique se o cabo está bem conectado
+  2. Autorize depuração USB no celular (clique em "Permitir")
+  3. Teste: adb devices (deve aparecer "device" ao lado)
+
+
+ERRO: "Failure [INSTALL_FAILED_VERSION_DOWNGRADE]"
+──────────────────────────────────────────────────
+Solução: Já tem versão mais nova instalada
+  Execute: adb uninstall com.exemplo.agendaalarm
+  Depois: adb install -r app\build\outputs\apk\debug\app-debug.apk
+
+
+ERRO: "Permission denied" ao instalar via arquivo
+──────────────────────────────────────────────────
+Solução: Permissão para instalar apps desconhecidos
+  Celular > Configurações > Apps > Menu (⋮) > Permitir de fontes desconhecidas
+
+
+ERRO: "File not found"
+──────────────────────
+Solução: Caminho do APK está errado
+  Verifique se o arquivo existe em:
+  app\build\outputs\apk\debug\app-debug.apk
+
+
+════════════════════════════════════════════════════════════════════════════════
+ VERIFICAR INSTALAÇÃO
+════════════════════════════════════════════════════════════════════════════════
+
+Depois de instalar, verifique:
+
+1. Vá em: Configurações > Apps
+2. Procure por: "Agenda Alarm"
+3. Deve aparecer na lista
+
+OU
+
+1. No celular, procure pelo ícone do app
+2. Deve estar na tela inicial ou em Aplicativos
+3. Clique para abrir
+
+════════════════════════════════════════════════════════════════════════════════
+ DESINSTALAR
+════════════════════════════════════════════════════════════════════════════════
+
+Se precisar remover:
+
+Via celular:
+  1. Vá em: Configurações > Apps
+  2. Procure: "Agenda Alarm"
+  3. Clique e selecione: "Desinstalar"
+
+Via ADB (linha de comando):
+  adb uninstall com.exemplo.agendaalarm
+
+
+════════════════════════════════════════════════════════════════════════════════
+ RESUMO RÁPIDO
+════════════════════════════════════════════════════════════════════════════════
+
+FORMA 1 (USB - MAIS RÁPIDO):
+
+  1. Ative Depuração USB no celular
+  2. Conecte ao PC com cabo USB
+  3. PowerShell: adb install -r app\build\outputs\apk\debug\app-debug.apk
+  4. Pronto!
+
+FORMA 2 (ARQUIVO - SEM CABO):
+
+  1. Copie app-debug.apk
+  2. Envie para o celular (WhatsApp/Drive/Pen)
+  3. No celular, clique no arquivo
+  4. Clique em "Instalar"
+  5. Pronto!
+
+════════════════════════════════════════════════════════════════════════════════
+
+Versão: 1.0
+Data: 2026-12-07
+Status: ✅ Pronto
+
+Aproveite seu app! 🚀
+
+════════════════════════════════════════════════════════════════════════════════

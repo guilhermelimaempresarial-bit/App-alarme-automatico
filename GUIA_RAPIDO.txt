@@ -1,0 +1,134 @@
+════════════════════════════════════════════════════════════════════════════════
+                            GUIA RÁPIDO COMPLETO
+════════════════════════════════════════════════════════════════════════════════
+
+PASSO 1: COMPILAR
+═════════════════
+
+Windows Explorer:
+  1. Abra: C:\Users\guilherme.lima_nimbi\App para andorid pessoal\AgendaAlarm
+  2. Duplo-clique em: build_local.bat
+  3. Aguarde 15 minutos (primeira vez)
+
+Resultado esperado:
+  ✓ "BUILD CONCLUÍDO COM SUCESSO!"
+  ✓ Arquivo gerado: app\build\outputs\apk\debug\app-debug.apk
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 2: INSTALAR NO CELULAR (Escolha uma opção)
+═════════════════════════════════════════════════════════════════════════════════
+
+OPÇÃO A: VIA USB (RECOMENDADO - 2 minutos)
+───────────────────────────────────────────
+
+1. Celular: Configurações > Sobre Telefone
+2. Pressione 7x em "Número de versão"
+3. Volte em Configurações > Opções de desenvolvedor
+4. ATIVE: "Depuração USB"
+
+5. Conecte o celular ao PC com cabo USB
+
+6. PowerShell na pasta do projeto:
+   .\instalar_celular.bat
+
+   OU manual:
+   adb install -r app\build\outputs\apk\debug\app-debug.apk
+
+7. Aguarde "Success"
+
+Pronto! App no celular! ✓
+
+
+OPÇÃO B: VIA ARQUIVO (SEM CABO - 5 minutos)
+─────────────────────────────────────────────
+
+1. Copie: app\build\outputs\apk\debug\app-debug.apk
+
+2. Envie para o celular:
+   • WhatsApp (para você mesmo)
+   • Google Drive
+   • Pen drive
+   • Email
+
+3. No celular, abra o arquivo app-debug.apk
+
+4. Clique em "Instalar"
+
+5. Se pedir "Instalar de fonte desconhecida":
+   Celular > Configurações > Apps > Menu > "Permitir de fontes desconhecidas"
+
+Pronto! App no celular! ✓
+
+════════════════════════════════════════════════════════════════════════════════
+ PASSO 3: USAR O APP
+═════════════════════════════════════════════════════════════════════════════════
+
+No celular:
+
+1. Procure em Aplicativos por: "Agenda Alarm"
+
+2. Abra o app
+
+3. Clique em 3 botões:
+   ✓ 1️⃣ Acesso a Notificações
+   ✓ 2️⃣ Sobrepor Outros Apps
+   ✓ 3️⃣ Economia de Bateria
+
+4. Configure tempo: 9 minutos (ou customize)
+
+5. Clique em "Testar Alarme"
+
+6. Aguarde 9 minutos
+
+7. Google Relógio toca → Clique "Dispensar" ✓
+
+Pronto! Funcionando! 🎉
+
+════════════════════════════════════════════════════════════════════════════════
+ RESUMO EM 3 LINHAS
+════════════════════════════════════════════════════════════════════════════════
+
+1. Duplo-clique: build_local.bat (aguarde compilar)
+2. Duplo-clique: instalar_celular.bat OU copie app-debug.apk para celular
+3. Abra app no celular e ative as 3 permissões
+
+FIM! 🚀
+
+════════════════════════════════════════════════════════════════════════════════
+ ARQUIVOS IMPORTANTES
+════════════════════════════════════════════════════════════════════════════════
+
+build_local.bat ..................... Execute para compilar
+instalar_celular.bat ................ Execute para instalar via USB
+app\build\outputs\apk\debug\app-debug.apk ... O seu app gerado
+
+════════════════════════════════════════════════════════════════════════════════
+ TROUBLESHOOTING RÁPIDO
+════════════════════════════════════════════════════════════════════════════════
+
+"APK não encontrado"
+  → Compile primeiro: build_local.bat
+
+"ADB not found"
+  → Instale Android SDK Platform Tools
+
+"No devices found"
+  → Ative Depuração USB no celular
+  → Conecte com cabo USB
+  → Autorize depuração
+
+"Build failed"
+  → Execute: .\gradlew.bat clean assembleDebug
+
+"Installation failed"
+  → Desinstale versão anterior: adb uninstall com.exemplo.agendaalarm
+
+════════════════════════════════════════════════════════════════════════════════
+
+Versão: 1.0
+Data: 2026-12-07
+Status: ✅ Pronto
+
+Aproveite! 🎉
+
+════════════════════════════════════════════════════════════════════════════════
