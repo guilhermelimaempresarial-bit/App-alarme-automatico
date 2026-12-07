@@ -12,32 +12,24 @@
         android:pathData="M54,20 L80,20 Q90,20 90,30 L90,65 Q90,75 80,75 L28,75 Q18,75 18,65 L18,30 Q18,20 28,20 Z" />
 
     <!-- Left ear -->
-    <circle
-        android:cx="15"
-        android:cy="38"
-        android:r="6"
-        android:fillColor="#FFFFFF" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15,32 C18.31,32 21,34.69 21,38 C21,41.31 18.31,44 15,44 C11.69,44 9,41.31 9,38 C9,34.69 11.69,32 15,32 Z" />
 
     <!-- Right ear -->
-    <circle
-        android:cx="93"
-        android:cy="38"
-        android:r="6"
-        android:fillColor="#FFFFFF" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M93,32 C96.31,32 99,34.69 99,38 C99,41.31 96.31,44 93,44 C89.69,44 87,41.31 87,38 C87,34.69 89.69,32 93,32 Z" />
 
     <!-- Left eye -->
-    <circle
-        android:cx="35"
-        android:cy="38"
-        android:r="4"
-        android:fillColor="#000000" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M35,34 C37.21,34 39,35.79 39,38 C39,40.21 37.21,42 35,42 C32.79,42 31,40.21 31,38 C31,35.79 32.79,34 35,34 Z" />
 
     <!-- Right eye -->
-    <circle
-        android:cx="73"
-        android:cy="38"
-        android:r="4"
-        android:fillColor="#000000" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M73,34 C75.21,34 77,35.79 77,38 C77,40.21 75.21,42 73,42 C70.79,42 69,40.21 69,38 C69,35.79 70.79,34 73,34 Z" />
 
     <!-- Mouth (simple line) -->
     <path
