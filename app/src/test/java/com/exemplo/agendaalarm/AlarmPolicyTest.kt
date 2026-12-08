@@ -23,6 +23,21 @@ class AlarmPolicyTest {
     }
 
     @Test
+    fun blocksSaoPauloCityAnniversaryAndCorpusChristi() {
+        val settings = AlarmPolicySettings()
+
+        assertEquals(
+            AlarmBlockReason.HOLIDAY,
+            AlarmPolicy.blockReason(LocalDate.of(2026, 1, 25), settings)
+        )
+        assertEquals(
+            AlarmBlockReason.HOLIDAY,
+            AlarmPolicy.blockReason(LocalDate.of(2026, 6, 4), settings)
+        )
+        assertNull(AlarmPolicy.blockReason(LocalDate.of(2026, 6, 3), settings))
+    }
+
+    @Test
     fun blocksGoodFridayUsingTheYearSpecificEasterDate() {
         assertEquals(
             AlarmBlockReason.HOLIDAY,

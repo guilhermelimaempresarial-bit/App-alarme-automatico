@@ -13,7 +13,7 @@
     <string name="notification_access_enabled">Acesso às notificações: ativado.</string>
     <string name="notification_access_disabled">Acesso às notificações: desativado. Ative para detectar eventos da Agenda.</string>
     <string name="pause_settings_title">Pausas automáticas</string>
-    <string name="holiday_scope_description">Alarmes nunca são criados em feriados nacionais do Brasil nem em 9 de Julho (Estado de São Paulo). Calendário offline; não inclui feriados municipais nem pontos facultativos.</string>
+    <string name="holiday_scope_description">Alarmes nunca são criados em feriados nacionais, estaduais de São Paulo ou municipais da capital (25 de Janeiro e Corpus Christi). Calendário offline; não inclui pontos facultativos.</string>
     <string name="vacation_none">Nenhum período de férias programado.</string>
     <string name="vacation_scheduled">Pausa programada: %1$s a %2$s.</string>
     <string name="vacation_active">Pausa de férias ativa até %1$s.</string>

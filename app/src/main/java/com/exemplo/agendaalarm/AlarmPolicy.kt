@@ -79,8 +79,11 @@ private object SaoPauloHolidayCalendar {
     )
 
     fun isHoliday(date: LocalDate): Boolean {
+        val easter = easterSunday(date.year)
         return MonthDay.from(date) in nationalFixedHolidays ||
-            date == easterSunday(date.year).minusDays(2) ||
+            date == easter.minusDays(2) ||
+            date == easter.plusDays(60) ||
+            date.monthValue == 1 && date.dayOfMonth == 25 ||
             date.monthValue == 7 && date.dayOfMonth == 9
     }
 
