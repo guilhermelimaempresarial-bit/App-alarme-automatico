@@ -1,5 +1,6 @@
 package com.exemplo.agendaalarm
 
+import android.app.DatePickerDialog
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -12,8 +13,13 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 class MainActivity : AppCompatActivity() {
+
+    private val dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,9 +32,12 @@ class MainActivity : AppCompatActivity() {
         val btnSalvarConfig = findViewById<Button>(R.id.btnSalvarConfig)
         val btnTestalar = findViewById<Button>(R.id.btnTestar)
         val tvStatusNotificacoes = findViewById<TextView>(R.id.tvStatusNotificacoes)
+        val btnProgramarFerias = findViewById<Button>(R.id.btnProgramarFerias)
+        val btnCancelarFerias = findViewById<Button>(R.id.btnCancelarFerias)
 
         // Carregar configuração salva
-        val sharedPref = getSharedPreferences("agendaalarm_config", Context.MODE_PRIVATE)
+        val sharedPref =
+            getSharedPreferences(AlarmPolicy.PREFERENCES_NAME, Context.MODE_PRIVATE)
         val minutosGravados = sharedPref.getInt("minutos_alarme", 9)
         etMinutos.setText(minutosGravados.toString())
 
@@ -71,7 +80,16 @@ class MainActivity : AppCompatActivity() {
             testarAlarme()
         }
 
+        btnProgramarFerias.setOnClickListener {
+            selecionarInicioFerias()
+        }
+
+        btnCancelarFerias.setOnClickListener {
+            limparPeriodoFerias()
+        }
+
         atualizarStatusNotificacoes(tvStatusNotificacoes)
+        atualizarStatusFerias()
     }
 
     override fun onResume() {
@@ -79,6 +97,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tvStatusNotificacoes)?.let {
             atualizarStatusNotificacoes(it)
         }
+        atualizarStatusFerias()
     }
 
     private fun abrirAcessoNotificacoes() {
@@ -119,13 +138,20 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun testarAlarme() {
-        val sharedPref = getSharedPreferences("agendaalarm_config", Context.MODE_PRIVATE)
+        val sharedPref =
+            getSharedPreferences(AlarmPolicy.PREFERENCES_NAME, Context.MODE_PRIVATE)
         val minutos = sharedPref.getInt("minutos_alarme", 9)
 
         // Simular notificação da agenda
         val titulo = "Reunião de Teste"
         val horarioAtual = System.currentTimeMillis()
         val horarioAlarme = horarioAtual + (minutos * 60 * 1000)
+        val bloqueio = AlarmPolicy.blockReason(this, horarioAlarme)
+
+        if (bloqueio != null) {
+            Toast.makeText(this, mensagemBloqueio(bloqueio), Toast.LENGTH_LONG).show()
+            return
+        }
 
         val enviado = AgendarAlarmeHelper.agendarAlarme(
             this,
@@ -142,6 +168,112 @@ class MainActivity : AppCompatActivity() {
             },
             Toast.LENGTH_SHORT
         ).show()
+    }
+
+    private fun selecionarInicioFerias() {
+        val hoje = LocalDate.now()
+        DatePickerDialog(
+            this,
+            { _, ano, mes, dia ->
+                selecionarFimFerias(LocalDate.of(ano, mes + 1, dia))
+            },
+            hoje.year,
+            hoje.monthValue - 1,
+            hoje.dayOfMonth
+        ).apply {
+            setTitle(getString(R.string.vacation_start_title))
+            datePicker.minDate = hoje.atStartOfDay(ZoneId.systemDefault())
+                .toInstant().toEpochMilli()
+            show()
+        }
+    }
+
+    private fun selecionarFimFerias(inicio: LocalDate) {
+        val preferencias =
+            getSharedPreferences(AlarmPolicy.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        val fimSalvo = if (preferencias.contains(AlarmPolicy.KEY_VACATION_END)) {
+            LocalDate.ofEpochDay(
+                preferencias.getLong(AlarmPolicy.KEY_VACATION_END, inicio.toEpochDay())
+            )
+        } else {
+            inicio
+        }
+        val fimInicial = if (fimSalvo.isBefore(inicio)) inicio else fimSalvo
+
+        DatePickerDialog(
+            this,
+            { _, ano, mes, dia ->
+                val fim = LocalDate.of(ano, mes + 1, dia)
+                preferencias.edit()
+                    .putLong(AlarmPolicy.KEY_VACATION_START, inicio.toEpochDay())
+                    .putLong(AlarmPolicy.KEY_VACATION_END, fim.toEpochDay())
+                    .apply()
+                atualizarStatusFerias()
+                Toast.makeText(this, R.string.vacation_saved, Toast.LENGTH_SHORT).show()
+            },
+            fimInicial.year,
+            fimInicial.monthValue - 1,
+            fimInicial.dayOfMonth
+        ).apply {
+            setTitle(getString(R.string.vacation_end_title))
+            datePicker.minDate = inicio.atStartOfDay(ZoneId.systemDefault())
+                .toInstant().toEpochMilli()
+            show()
+        }
+    }
+
+    private fun limparPeriodoFerias() {
+        getSharedPreferences(AlarmPolicy.PREFERENCES_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .remove(AlarmPolicy.KEY_VACATION_START)
+            .remove(AlarmPolicy.KEY_VACATION_END)
+            .apply()
+        atualizarStatusFerias()
+        Toast.makeText(this, R.string.vacation_cleared, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun atualizarStatusFerias() {
+        val status = findViewById<TextView>(R.id.tvStatusFerias) ?: return
+        val preferencias =
+            getSharedPreferences(AlarmPolicy.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        if (!preferencias.contains(AlarmPolicy.KEY_VACATION_START) ||
+            !preferencias.contains(AlarmPolicy.KEY_VACATION_END)
+        ) {
+            status.setText(R.string.vacation_none)
+            return
+        }
+
+        val inicio = LocalDate.ofEpochDay(
+            preferencias.getLong(AlarmPolicy.KEY_VACATION_START, 0L)
+        )
+        val fim = LocalDate.ofEpochDay(
+            preferencias.getLong(AlarmPolicy.KEY_VACATION_END, 0L)
+        )
+        if (LocalDate.now().isAfter(fim)) {
+            preferencias.edit()
+                .remove(AlarmPolicy.KEY_VACATION_START)
+                .remove(AlarmPolicy.KEY_VACATION_END)
+                .apply()
+            status.setText(R.string.vacation_none)
+            return
+        }
+
+        status.text = if (!LocalDate.now().isBefore(inicio)) {
+            getString(R.string.vacation_active, fim.format(dateFormatter))
+        } else {
+            getString(
+                R.string.vacation_scheduled,
+                inicio.format(dateFormatter),
+                fim.format(dateFormatter)
+            )
+        }
+    }
+
+    private fun mensagemBloqueio(reason: AlarmBlockReason): String {
+        return when (reason) {
+            AlarmBlockReason.VACATION -> getString(R.string.alarm_blocked_vacation)
+            AlarmBlockReason.HOLIDAY -> getString(R.string.alarm_blocked_holiday)
+        }
     }
 
     private fun atualizarStatusNotificacoes(status: TextView) {

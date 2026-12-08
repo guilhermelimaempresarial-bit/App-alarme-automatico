@@ -100,6 +100,74 @@
 
         </LinearLayout>
 
+        <!-- Vacation and holiday settings -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_background"
+            android:padding="@dimen/spacing_large"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:elevation="2dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/pause_settings_title"
+                android:textSize="@dimen/text_size_large"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginBottom="@dimen/spacing_small" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/holiday_scope_description"
+                android:textSize="@dimen/text_size_small"
+                android:textColor="@color/text_secondary"
+                android:layout_marginBottom="@dimen/spacing_medium" />
+
+            <TextView
+                android:id="@+id/tvStatusFerias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/vacation_none"
+                android:textColor="@color/text_secondary"
+                android:layout_marginBottom="@dimen/spacing_small" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/vacation_behavior_description"
+                android:textSize="@dimen/text_size_small"
+                android:textColor="@color/text_secondary"
+                android:layout_marginBottom="@dimen/spacing_medium" />
+
+            <Button
+                android:id="@+id/btnProgramarFerias"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:text="@string/schedule_vacation_button"
+                android:textSize="@dimen/text_size_medium"
+                android:textColor="@color/text_white"
+                android:background="@drawable/button_primary"
+                android:textAllCaps="false"
+                android:layout_marginBottom="@dimen/spacing_small"
+                android:stateListAnimator="@null" />
+
+            <Button
+                android:id="@+id/btnCancelarFerias"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:text="@string/cancel_vacation_button"
+                android:textSize="@dimen/text_size_medium"
+                android:textColor="@color/text_white"
+                android:background="@drawable/button_accent"
+                android:textAllCaps="false"
+                android:stateListAnimator="@null" />
+
+        </LinearLayout>
+
         <!-- Permissions Card -->
         <LinearLayout
             android:layout_width="match_parent"

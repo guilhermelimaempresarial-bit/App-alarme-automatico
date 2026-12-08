@@ -12,4 +12,18 @@
     <string name="label_minutes">Minutos após a notificação</string>
     <string name="notification_access_enabled">Acesso às notificações: ativado.</string>
     <string name="notification_access_disabled">Acesso às notificações: desativado. Ative para detectar eventos da Agenda.</string>
+    <string name="pause_settings_title">Pausas automáticas</string>
+    <string name="holiday_scope_description">Alarmes nunca são criados em feriados nacionais do Brasil nem em 9 de Julho (Estado de São Paulo). Calendário offline; não inclui feriados municipais nem pontos facultativos.</string>
+    <string name="vacation_none">Nenhum período de férias programado.</string>
+    <string name="vacation_scheduled">Pausa programada: %1$s a %2$s.</string>
+    <string name="vacation_active">Pausa de férias ativa até %1$s.</string>
+    <string name="vacation_behavior_description">As datas inicial e final são incluídas. A pausa bloqueia novos alarmes, mas não apaga alarmes que já estejam no Google Relógio.</string>
+    <string name="vacation_start_title">Primeiro dia sem alarmes</string>
+    <string name="vacation_end_title">Último dia sem alarmes</string>
+    <string name="vacation_saved">Período de férias salvo.</string>
+    <string name="vacation_cleared">Período de férias cancelado.</string>
+    <string name="schedule_vacation_button">Programar período de férias</string>
+    <string name="cancel_vacation_button">Cancelar período de férias</string>
+    <string name="alarm_blocked_vacation">Alarme não criado: a data está dentro do período de férias.</string>
+    <string name="alarm_blocked_holiday">Alarme não criado: a data é um feriado configurado.</string>
 </resources>

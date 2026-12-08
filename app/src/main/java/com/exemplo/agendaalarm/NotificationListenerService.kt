@@ -18,27 +18,32 @@ class NotificationListenerService : NotificationListenerService() {
         if (sbn == null) return
 
         val packageName = sbn.packageName
-        val notificationKey = sbn.key
-
         // Verificar se a notificação é do Google Agenda
         if (packageName == GOOGLE_CALENDAR_PACKAGE) {
             val notification = sbn.notification
             val extras = notification.extras
 
-            // Extrair título e texto da notificação
-            val titulo =
-                extras.getString("android.title") ?: extras.getString("android.text") ?: "Reunião"
-            val texto = extras.getString("android.text") ?: ""
+            // Extrair o título da notificação
+            val titulo = extras.getString("android.title")
+                ?: extras.getString("android.text")
+                ?: "Reunião"
 
-            Log.d(TAG, "Notificação interceptada - Título: $titulo, Texto: $texto")
+            Log.d(TAG, "Notificação interceptada - Título: $titulo")
 
             // Pegar configuração de minutos do SharedPreferences
-            val sharedPref = getSharedPreferences("agendaalarm_config", Context.MODE_PRIVATE)
-            val minutos = sharedPref.getInt("minutos_alarme", 9)
+            val preferencias =
+                getSharedPreferences(AlarmPolicy.PREFERENCES_NAME, Context.MODE_PRIVATE)
+            val minutos = preferencias.getInt("minutos_alarme", 9)
 
             // Calcular horário do alarme (minutos minutos depois agora)
             val horarioAtual = System.currentTimeMillis()
             val horarioAlarme = horarioAtual + (minutos * 60 * 1000)
+            val bloqueio = AlarmPolicy.blockReason(this, horarioAlarme)
+
+            if (bloqueio != null) {
+                Log.i(TAG, "Alarme ignorado por regra $bloqueio: $titulo")
+                return
+            }
 
             val enviado = agendarNoGoogleClock(titulo, horarioAlarme)
             if (enviado) {
