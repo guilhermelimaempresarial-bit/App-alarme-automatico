@@ -158,7 +158,7 @@ class MainActivity : AppCompatActivity() {
         val componente = ComponentName(this, NotificationListenerService::class.java)
         val listenersAtivos = Settings.Secure.getString(
             contentResolver,
-            Settings.Secure.ENABLED_NOTIFICATION_LISTENERS
+            "enabled_notification_listeners"
         ) ?: return false
 
         return listenersAtivos.split(':').any {
