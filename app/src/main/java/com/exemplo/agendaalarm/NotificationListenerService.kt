@@ -40,10 +40,12 @@ class NotificationListenerService : NotificationListenerService() {
             val horarioAtual = System.currentTimeMillis()
             val horarioAlarme = horarioAtual + (minutos * 60 * 1000)
 
-            // Agendar alarme no Google Clock
-            agendarNoGoogleClock(titulo, horarioAlarme, minutos)
-
-            Log.d(TAG, "Alarme agendado para $minutos minutos: $titulo")
+            val enviado = agendarNoGoogleClock(titulo, horarioAlarme)
+            if (enviado) {
+                Log.i(TAG, "Solicitação enviada para daqui a $minutos minutos: $titulo")
+            } else {
+                Log.e(TAG, "Falha ao enviar solicitação de alarme: $titulo")
+            }
         }
     }
 
@@ -54,12 +56,7 @@ class NotificationListenerService : NotificationListenerService() {
         }
     }
 
-    private fun agendarNoGoogleClock(titulo: String, horarioAlarme: Long, minutos: Int) {
-        AgendarAlarmeHelper.agendarAlarme(
-            this,
-            titulo,
-            horarioAlarme,
-            minutos
-        )
+    private fun agendarNoGoogleClock(titulo: String, horarioAlarme: Long): Boolean {
+        return AgendarAlarmeHelper.agendarAlarme(this, titulo, horarioAlarme)
     }
 }

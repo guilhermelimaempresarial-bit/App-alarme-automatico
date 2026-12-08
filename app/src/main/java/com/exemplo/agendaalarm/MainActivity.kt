@@ -1,6 +1,6 @@
 package com.exemplo.agendaalarm
 
-import android.app.NotificationManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
@@ -24,6 +25,7 @@ class MainActivity : AppCompatActivity() {
         val btnAbrirSobrePosicao = findViewById<Button>(R.id.btnAbrirSobrePosicao)
         val btnSalvarConfig = findViewById<Button>(R.id.btnSalvarConfig)
         val btnTestalar = findViewById<Button>(R.id.btnTestar)
+        val tvStatusNotificacoes = findViewById<TextView>(R.id.tvStatusNotificacoes)
 
         // Carregar configuração salva
         val sharedPref = getSharedPreferences("agendaalarm_config", Context.MODE_PRIVATE)
@@ -69,8 +71,14 @@ class MainActivity : AppCompatActivity() {
             testarAlarme()
         }
 
-        // Verificar se permissões estão ativas
-        verificarPermissoes()
+        atualizarStatusNotificacoes(tvStatusNotificacoes)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        findViewById<TextView>(R.id.tvStatusNotificacoes)?.let {
+            atualizarStatusNotificacoes(it)
+        }
     }
 
     private fun abrirAcessoNotificacoes() {
@@ -110,24 +118,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun verificarPermissoes() {
-        val notificationManager =
-            getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        val temAcesso = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            notificationManager.areNotificationsEnabled()
-        } else {
-            true
-        }
-
-        if (temAcesso) {
-            Toast.makeText(this, "Permissões ativas! App pronto para usar.", Toast.LENGTH_SHORT)
-                .show()
-        } else {
-            Toast.makeText(this, "Clique em 'Abrir Acesso a Notificações' para ativar",
-                Toast.LENGTH_SHORT).show()
-        }
-    }
-
     private fun testarAlarme() {
         val sharedPref = getSharedPreferences("agendaalarm_config", Context.MODE_PRIVATE)
         val minutos = sharedPref.getInt("minutos_alarme", 9)
@@ -137,17 +127,42 @@ class MainActivity : AppCompatActivity() {
         val horarioAtual = System.currentTimeMillis()
         val horarioAlarme = horarioAtual + (minutos * 60 * 1000)
 
-        AgendarAlarmeHelper.agendarAlarme(
+        val enviado = AgendarAlarmeHelper.agendarAlarme(
             this,
             titulo,
-            horarioAlarme,
-            minutos
+            horarioAlarme
         )
 
         Toast.makeText(
             this,
-            "Teste iniciado! Alarme em $minutos minutos",
+            if (enviado) {
+                "Solicitação enviada ao Google Relógio. Confira se o alarme apareceu."
+            } else {
+                "Não foi possível enviar o alarme ao Google Relógio. Confira se ele está instalado."
+            },
             Toast.LENGTH_SHORT
         ).show()
+    }
+
+    private fun atualizarStatusNotificacoes(status: TextView) {
+        status.setText(
+            if (temAcessoAsNotificacoes()) {
+                R.string.notification_access_enabled
+            } else {
+                R.string.notification_access_disabled
+            }
+        )
+    }
+
+    private fun temAcessoAsNotificacoes(): Boolean {
+        val componente = ComponentName(this, NotificationListenerService::class.java)
+        val listenersAtivos = Settings.Secure.getString(
+            contentResolver,
+            Settings.Secure.ENABLED_NOTIFICATION_LISTENERS
+        ) ?: return false
+
+        return listenersAtivos.split(':').any {
+            ComponentName.unflattenFromString(it) == componente
+        }
     }
 }

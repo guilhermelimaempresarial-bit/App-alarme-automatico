@@ -68,7 +68,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Minutos antes da reunião"
+                    android:text="Minutos após a notificação"
                     android:textSize="@dimen/text_size_medium"
                     android:textColor="@color/text_primary" />
 
@@ -131,11 +131,19 @@
                 android:layout_marginBottom="@dimen/spacing_small"
                 android:stateListAnimator="@null" />
 
+            <TextView
+                android:id="@+id/tvStatusNotificacoes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/notification_access_disabled"
+                android:textColor="@color/text_secondary"
+                android:layout_marginBottom="@dimen/spacing_small" />
+
             <Button
                 android:id="@+id/btnAbrirSobrePosicao"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/button_height"
-                android:text="2️⃣ Sobrepor Outros Apps"
+                android:text="2️⃣ Sobrepor Outros Apps (opcional)"
                 android:textSize="@dimen/text_size_medium"
                 android:textColor="@color/text_white"
                 android:background="@drawable/button_primary"
@@ -147,7 +155,7 @@
                 android:id="@+id/btnAbrirBateria"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/button_height"
-                android:text="3️⃣ Desativar Economia de Bateria"
+                android:text="3️⃣ Desativar Economia de Bateria (opcional)"
                 android:textSize="@dimen/text_size_medium"
                 android:textColor="@color/text_white"
                 android:background="@drawable/button_primary"
@@ -201,7 +209,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="1. Clique em cada permissão acima para ativar\n2. Configure quantos minutos deseja de aviso\n3. Clique em Testar para verificar\n4. Pronto! O alarme funcionará automaticamente"
+                android:text="1. Ative o Acesso a Notificações nas configurações do Android\n2. Configure quantos minutos após a notificação o alarme deve tocar\n3. Use Testar e confirme se o alarme apareceu no Google Relógio\n4. Sobreposição e bateria são permissões opcionais"
                 android:textSize="@dimen/text_size_small"
                 android:textColor="@color/text_secondary"
                 android:lineSpacingExtra="4dp" />

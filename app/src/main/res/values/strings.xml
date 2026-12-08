@@ -9,5 +9,7 @@
     <string name="permission_3">3️⃣ Desativar Economia de Bateria</string>
     <string name="btn_save">💾 Salvar Configuração</string>
     <string name="btn_test">🧪 Testar Alarme</string>
-    <string name="label_minutes">Minutos antes da reunião</string>
+    <string name="label_minutes">Minutos após a notificação</string>
+    <string name="notification_access_enabled">Acesso às notificações: ativado.</string>
+    <string name="notification_access_disabled">Acesso às notificações: desativado. Ative para detectar eventos da Agenda.</string>
 </resources>
